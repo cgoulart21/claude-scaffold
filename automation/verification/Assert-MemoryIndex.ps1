@@ -39,7 +39,7 @@
   EXIT CONTRACT (three states):
     0  every hook is its memory's description, every description fits the cap and is a
        plain scalar
-    1  a finding: memory not in the index, line without a file, duplicate line, line
+    1  a finding: MEMORY.md over the load cap, memory not in the index, line without a file, duplicate line, line
        without a separator, invalid file name, no one-line description, description too
        long or not a plain scalar, hook differs
     2  could NOT verify: -MemoryRoot missing or absent, no MEMORY.md, no memory file to
@@ -49,12 +49,18 @@
   PARAMETERS
     -MemoryRoot   The memory store. Required: this gate cannot guess where yours is.
     -MaxLength    Cap on the description, in characters. Default 200.
+    -MaxIndexBytes / -MaxIndexLines
+                  LOAD cap on MEMORY.md itself. A host may inject only the start of the
+                  index (in the practice this came from, the first ~200 lines / ~25 KB);
+                  the rest reaches no session, silently. Defaults 24000 and 180 leave margin.
     -Quiet        Print findings and the count only; no summary, no OK line.
 #>
 [CmdletBinding(PositionalBinding = $false)]
 param(
     [string] $MemoryRoot,
     [int]    $MaxLength = 200,
+    [int]    $MaxIndexBytes = 24000,
+    [int]    $MaxIndexLines = 180,
     [switch] $Quiet
 )
 
@@ -108,6 +114,15 @@ try {
     }
 
     $findings = 0
+    $indexBytes = (Get-Item -LiteralPath $indexPath).Length
+    $indexLines = @($indexText -split "`r?`n").Count
+    if ($indexText.EndsWith("`n")) { $indexLines-- }
+    if ($indexBytes -gt $MaxIndexBytes) {
+        Fail ("MEMORY.md has {0} bytes, load cap {1}: the end of the index never reaches a session" -f $indexBytes, $MaxIndexBytes); $findings++
+    }
+    if ($indexLines -gt $MaxIndexLines) {
+        Fail ("MEMORY.md has {0} lines, load cap {1}: the end of the index never reaches a session" -f $indexLines, $MaxIndexLines); $findings++
+    }
     foreach ($file in $duplicates)  { Fail ("duplicate index line for {0}" -f $file); $findings++ }
     foreach ($file in $noSeparator) { Fail ("no separator between link and hook: {0}" -f $file); $findings++ }
     # A malformed name is a FINDING, never an exception (see PARSER above). Checked before any

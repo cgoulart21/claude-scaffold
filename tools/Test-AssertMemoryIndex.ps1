@@ -225,6 +225,22 @@ try {
     # the machine that wrote it is green for the wrong reason.
     Assert-True 'and the output says COULD NOT VERIFY, names the file, and carries no wrapper or raw error record' `
         ($r.Out -match 'COULD NOT VERIFY' -and $r.Out -match 'a\.md' -and $r.Out -notmatch 'ReadAllText' -and $r.Out -notmatch 'FullyQualifiedErrorId') $r.Out
+
+    Write-Output 'Group 18 - an index over the LOAD cap (bytes or lines) fails'
+    # A host may inject only the start of MEMORY.md (in the practice this came from, the
+    # first ~200 lines / ~25 KB). Whatever lies past that reaches no session, silently - and
+    # the lines at the end are the newest ones.
+    $d = New-Fixture -Files @{ 'a.md' = (New-Memory 'a' $descA) } -Index ((New-Line 'A' 'a.md' $descA) + "`n" + ('x' * 2000))
+    $r = Invoke-Gate @('-MemoryRoot', $d, '-MaxIndexBytes', '1000')
+    Assert-True 'an index over -MaxIndexBytes fails (exit 1)' ($r.Exit -eq 1) "exit [$($r.Exit)]; $($r.Out)"
+    Assert-True 'and the output states bytes and the cap' ($r.Out -match 'bytes' -and $r.Out -match '1000') $r.Out
+    $r = Invoke-Gate @('-MemoryRoot', $d, '-MaxIndexBytes', '5000')
+    Assert-True 'control: the same fixture under the cap passes (exit 0)' ($r.Exit -eq 0) "exit [$($r.Exit)]; $($r.Out)"
+    $d = New-Fixture -Files @{ 'a.md' = (New-Memory 'a' $descA) } -Index ((New-Line 'A' 'a.md' $descA) + ("`n" * 50))
+    $r = Invoke-Gate @('-MemoryRoot', $d, '-MaxIndexLines', '20')
+    Assert-True 'an index over -MaxIndexLines fails (exit 1)' ($r.Exit -eq 1 -and $r.Out -match 'lines') "exit [$($r.Exit)]; $($r.Out)"
+    $r = Invoke-Gate @('-MemoryRoot', $d)
+    Assert-True 'control: the default caps accept a small index (exit 0)' ($r.Exit -eq 0) "exit [$($r.Exit)]; $($r.Out)"
 }
 finally {
     foreach ($d in $script:Temps) { Remove-Item -LiteralPath $d -Recurse -Force -ErrorAction SilentlyContinue }

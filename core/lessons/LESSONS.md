@@ -193,7 +193,19 @@ than inside data. Test evidence has to be what is identical in every locale: the
 in the wrapper, a stable error identifier, the named file - never a runtime's prose. The
 gate itself was changed to print the **inner** exception, without the translated wrapper.
 
+**The success marker that belongs to another step, and the blind procedure.** A filter for
+`SUCCESS` matched "Successfully created image" from the build, not the upload; a compile that
+failed left the previous build's log in place, and the log was read; a pipeline chained with
+`;` kept going after a failure and its final summary came from the last step. Two more shapes:
+a regression test that also passed against the defective version (only a positive control
+caught it), and "there is no hysteresis" written from a simulation that ramped into the
+steady state from below and could never reach the upper branch. Check the exact marker and
+the artifact's timestamp; a regression test counts only after it fails on the defect; a
+generic `except` in a loop counts and prints what fell into it; "no X" needs a procedure
+that would have shown X.
+
 ---
+
 
 ## 3. Internal consistency does not prove a correct binding
 
@@ -257,7 +269,15 @@ by twelve others, as an orphan - that corpus declares source-to-concept links in
 frontmatter field, with a bare name. The scanner's definition of the relation was not the
 corpus's definition, and the finding it produced was confident and wrong.
 
+**The independent ruler has to converge too.** A collision suite of eleven pairs passed
+while the real assembly collided on a pair nobody listed; a self-made geometric check approved
+text that the real slicer filled in; and a "second, independent" numerical check differed by
+5 % because it was the one not converged (80 / 160 / 320 quadrature nodes moved it by 20 %).
+A green suite proves what it enumerates; the reference check gets its own convergence study;
+the destination's real tool is the independent source, not your model of it.
+
 ---
+
 
 ## 4. Durability has to be periodic and unconditional
 
@@ -320,7 +340,16 @@ contents. Any tool that does that has to copy first, never overwrite what is alr
 destination, and abort that item if the copy fails. And removing a link with a recursive
 delete can delete the *target*: remove the link itself, not the tree behind it.
 
+**Inspecting can write.** Calling a build script with `--help` rebuilt its output, because
+the script reads no arguments; regenerating a document would have erased edits the user made
+by hand in the word processor; scratch versions were saved into a workspace of immutable
+checkpoints; and a hidden office-automation instance hung on export and stayed orphaned where
+the agent could not close it. Read the source to learn what a script accepts; iterate in a
+scratch copy; before regenerating a deliverable, measure whether it has manual edits; record
+an automation instance's process id before opening anything, and quit it in a `finally`.
+
 ---
+
 
 ## 7. A handoff carries provenance and authority, not just content
 
@@ -364,7 +393,16 @@ comparing with the remote; and a document outside the repository is a lineage, n
 version - diff it paragraph by paragraph, and what only it has enters the repository as a
 new fact with its origin declared.
 
+**Parallel sessions in the same tree.** Another session committed five times in the same
+checkout between two turns; another had recorded, at the top of a status file nobody re-read,
+that the deliverable's source of truth had moved to a word-processor copy; another applied
+the same increments thirty seconds earlier. Before editing a shared deliverable, read the top
+of its status record and its modification time; before committing, re-read the log and the
+status (never the status from the start of the conversation) and commit with an explicit
+path list; edit by anchor with an assertion, never by line number.
+
 ---
+
 
 ## 8. Two read paths over the same file disagree about encoding
 
@@ -405,7 +443,12 @@ reports a difference that is not there: a build check called an unchanged asset 
 mirror gate reported thirteen files as ahead, all from the same worktree. Hash text modulo
 the terminator, or pin `eol` in the repository's attributes file.
 
+**Locale variant.** In a shell started without a locale, a bracket expression such as `[aá]`
+matches one byte, so a search for an accented word came back empty while the phrase was in two
+files. Search accented text from a language runtime, or set a UTF-8 locale explicitly.
+
 ---
+
 
 ## 9. A string that crosses a layer is silently rewritten
 
@@ -548,6 +591,15 @@ measured" came from an old context block, when the latest record in the chain ha
 it. A claim about the state of another surface is checked on that surface, or on the most
 recent record, before it is repeated.
 
+**Metadata registries and extracted tables are layers too.** A bibliographic registry
+swapped the author order and the year that the article's first page shows; a figure in an
+abstract was a standard deviation in the article's table; a PDF-to-text converter "built"
+tables out of plotted figures; links taken from a search result page did not match the
+listings once opened; and an "assumption" in a record was cited as a confirmed fact. The
+source is the opened page, the first page of the PDF, the table in the article; a declared
+assumption is what its author did *not* verify.
+
+
 ## 12. A number that goes into an artifact, or to the user, is measured or computed in the turn; a remembered one is a hypothesis
 
 The number comes out fluent, in the right format with the right decimal place, and it comes
@@ -576,3 +628,9 @@ n=3 that a consolidated draft by another assistant invented and the raw spreadsh
 have - a brief that called a component "light, 20-60 g" when the repository recorded about
 500 g. Nine occurrences across six projects in one practice; it passes the second-project bar
 several times over.
+
+**A number without its unit.** "45" in a record was paraphrased as "45 readings" on one
+surface and "45 parts" on another; it was 45 parts, several readings each. And a count said
+to the user ("34 scripts call X") counted mentions from a search, not calls (30). Count the
+call, not the word; an inherited number carries its unit, or the person who measured it is
+asked.

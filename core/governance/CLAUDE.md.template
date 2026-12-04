@@ -18,6 +18,11 @@ A project's own `CLAUDE.md` / `AGENTS.md` overrides this file.
   bench, whose account or machine it is, the size of a feature described without a number.
   Documents, names and history say what *was*. The question goes before the
   interpretation, not at the end of the answer.
+- **Absence is a search result, not a fact about the world:** "was never measured / done /
+  recorded", "there is no X", or a critique of a decision is written only after looking
+  where it would be - sibling repositories of the project included - and with a procedure
+  that would show X if it existed. Otherwise it is "not found" or "not searched"; the
+  reason for a decision is asked of whoever made it.
 - **Scope proportional to the question:** the bar for "enough" comes from what was asked,
   not from your own rigour or a reviewer's. An extra review round or a deliverable bigger
   than the request is **offered**, not done.
