@@ -45,6 +45,11 @@ anything copied from it:
   `source_files: {path, commit}` idea of `akitaonrails/ai-memory`: a page records the commit
   it was checked against and is flagged stale when the file changes. The gate here is an
   independent implementation over plain memory files and git; no code or text was taken.
+- The **way out of memory** - a fact leaves on the first measured contradiction, faster than
+  it came in - is the fact lifecycle of `microsoft/TokenEconomizer`'s micro-skills, where a
+  learned repository fact is stated only after repeated confirmation and dropped when later
+  sessions contradict it. Here it is a written rule for hand-kept memory, not a mechanism;
+  no code or text was taken.
 
 ## Licence
 

@@ -181,6 +181,46 @@ The commit says "I checked the memory, and the surface it points at, against thi
 Write it only after checking. A commit stamped from `HEAD` to make the gate pass is worse
 than no declaration, because it turns an unknown into a claim.
 
+## A memory leaves on the first contradiction, in the turn it is found
+
+Promotion has a threshold: a fact earns a line on its second occurrence
+(`core/corrections/`). The way out needs one too, and it is **asymmetric**: a memory leaves
+on the **first** measured contradiction. The two errors cost different amounts. A fact
+missing from memory costs one rediscovery. A wrong fact is injected into every session,
+read as authority, and acted on before anyone checks it.
+
+What counts as a contradiction is a measurement in this session: the path is gone, the
+flag is refused, the version printed is another one, the command that "always works"
+failed in the way the memory says it would not. Another memory, a document or a summary
+that disagrees is not a contradiction yet; it is two claims, and the next step is to
+measure.
+
+When the measurement disagrees, act in the same turn, while the evidence is on screen:
+
+1. **The corrected fact is known** - rewrite the body so it reads true, the current fact
+   first. If the old value still matters (someone may meet it in an older file), keep it
+   below a line such as `SUPERSEDED <date>: <the old value>`. Then search the memory store
+   and the repositories it describes for the old value: another memory or a document may
+   repeat it. Do not count on the errata gate in `automation/verification/` for this - it
+   identifies a superseded value only where the old passage still stands beside its marker,
+   and a rewritten body leaves no old passage. Keep the new value out of that line, too:
+   the gate's known limit takes a value found in both the marker and the passage beside it
+   as superseded, and the passage beside it is now the correct one.
+2. **Only the old fact is known to be wrong** - delete the file and its index line. An
+   empty slot is honest; a placeholder that says "may be outdated" is not, because a
+   warning next to a value does not stop the value being used.
+3. **Either way, add a line to the corrections log**: `memory said X · measured Y`. A
+   memory that has to leave twice for the same reason is a family of error, not a typo,
+   and the second-occurrence rule then applies to it like to anything else.
+
+Description and index line change with the body: if the fact changed, the relevance text
+changed, and `Assert-MemoryIndex.ps1` will fail until both say the same thing.
+
+The idea that a learned fact is dropped as soon as later sessions contradict it, rather
+than kept until someone audits it, comes from reading a tool that learns repository facts
+automatically (see `CREDITS.md`). Here the mechanism is a person or an agent who measured;
+the rule is the same.
+
 ## A junction inside a repository is invisible to git
 
 Worth knowing before you put a reparse point anywhere under version control, because

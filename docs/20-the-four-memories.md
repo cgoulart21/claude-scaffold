@@ -86,6 +86,12 @@ hundred rules nobody follows; waiting for the third means paying three times. An
 has to be *read periodically* or no second occurrence is ever noticed - which is what
 `automation/maintenance/weekly-routine.md` is for.
 
+The path runs downward too, and faster. A memory leaves on the **first** contradiction
+you measure - the path is gone, the version is another one - and in the same turn: rewrite
+it if you know what is true now, delete it if you only know it is wrong, and log the line
+either way. Entering slowly protects you from noise; leaving quickly protects you from a
+wrong fact that every session reads as authority. `core/memory/README.md` has the steps.
+
 A rule that lives in `LESSONS.md` without two occurrences behind it is a rule you borrowed.
 That is fine as a starting checklist - the ten shipped here are exactly that, and say so -
 but your own families are the ones you will actually apply, because you remember what they

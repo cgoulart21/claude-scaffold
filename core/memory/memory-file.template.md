@@ -42,7 +42,9 @@ about it and record that instead.
 about the same gotcha will eventually disagree, and you will not know which is current.
 
 **Delete memories that turn out to be wrong.** A wrong memory is worse than no memory: it
-is confidently retrieved.
+is confidently retrieved. One measured contradiction is enough, and the fix happens in the
+turn that found it - rewrite or delete, then a line in the corrections log. `README.md` in
+this folder says why the way out is faster than the way in.
 
 **A memory is what was true when it was written.** If one names a file, a function or a
 flag, verify it still exists before acting on it.
