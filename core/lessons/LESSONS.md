@@ -276,6 +276,15 @@ text that the real slicer filled in; and a "second, independent" numerical check
 A green suite proves what it enumerates; the reference check gets its own convergence study;
 the destination's real tool is the independent source, not your model of it.
 
+**A replica of a rule in a different arithmetic moves the edges.** Seen in two repositories.
+A count of intervals above a threshold, redone with time converted to floating point, found
+more than the firmware's own footer, which counts whole milliseconds; redone in integers, the
+same log gave the footer's number exactly. And a client-side gate replicated in millimetres a
+range the firmware compares in whole steps, and would have refused valid points - caught only
+because the replica was checked against the extracted firmware text and not against the
+calculation redone. A replica uses the original's arithmetic, and is checked against a number
+the original printed.
+
 ---
 
 
@@ -296,6 +305,13 @@ sessions that work in a different style - which are the ones that generate new o
 A self-observation mechanism failed for exactly this reason: its mandatory checkpoint
 depended on a tool the session might never call, so the sessions worth observing were the
 ones it never saw.
+
+**The suite that runs only when someone remembers.** A baseline suite that chains every
+other verification stayed red for two months: an assertion that demanded exactly two
+handlers failed the day a third, legitimate one was added, and nobody saw it, because no
+routine, hook or CI job called the suite. What chains the other checks needs something that
+calls *it* on a calendar. And an assertion on a fixed count ages at the first legitimate
+addition: assert the property (every handler routes through its own tool), not the number.
 
 ---
 
@@ -404,7 +420,7 @@ path list; edit by anchor with an assertion, never by line number.
 ---
 
 
-## 8. Two read paths over the same file disagree about encoding
+## 8. Two read paths over the same file disagree about encoding or line endings
 
 When two APIs read the same file under different encoding assumptions, the stricter one
 reports as **invalid** what is valid - and the error comes out shaped like the defect you

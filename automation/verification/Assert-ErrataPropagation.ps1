@@ -228,6 +228,11 @@ try {
     # unit glued to a number is usually uppercase (4350A, 1000F) - those still count.
     # LIMIT: an all-digit hash (0003888) is indistinguishable from an integer and still
     # needs a declared exception.
+    # SECOND LIMIT OF THE SAME KIND (not fixed): a PART NUMBER next to a marker word. A
+    # sentence with the marker beside component names (letters followed by four digits) had
+    # the digits of each name read as values, and produced some twenty false findings in
+    # other files. The letter before the digit is uppercase, and the lookbehind only stops
+    # lowercase hex. Way out used: rewrite the sentence so the marker is not near the name.
     $tokenRe = [regex] ('\d+(?:\.\d+){2,}(?:,\d+)?|\d[\d' + $script:ThinSpaces + ' ]*[.,]\d+|(?<![\da-f])\d[\d' + $script:ThinSpaces + ']{2,}\d(?![\da-f])')
     $dottedRe = [regex] '^\d+(?:\.\d+){2,}'
     $thousandsRe = [regex] '^\d{1,3}(?:\.\d{3}){2,}(?:,\d+)?$'
